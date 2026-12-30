@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Simple, gentle activities to help you find a little calm.">
+  <title>A moment for you | Wellness companion</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="A moment for you home">
+        <span class="wordmark-mark" aria-hidden="true">✳</span>
+        <span>A moment for you</span>
+      </a>
+      <span class="header-note"><span class="status-dot"></span> A little space to slow down</span>
+    </header>
+
+    <main>
+      <section id="checkin-view" class="view">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">YOUR QUIET CORNER</p>
+            <h1>Take a moment<br>for <em>yourself.</em></h1>
+            <p class="hero-description">There’s no right way to feel. Check in with yourself and choose a gentle moment that meets you where you are.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <span class="sun"></span><span class="hill hill-back"></span><span class="hill hill-front"></span>
+            <span class="hero-sparkle sparkle-one">✳</span><span class="hero-sparkle sparkle-two">✦</span>
+          </div>
+        </div>
+
+        <section class="checkin-card" aria-labelledby="mood-question">
+          <div>
+            <p class="eyebrow">A GENTLE CHECK-IN</p>
+            <h2 id="mood-question">How are you feeling today?</h2>
+            <p class="section-copy">Choose whatever feels closest. You can change your mind at any time.</p>
+          </div>
+          <div class="mood-options" role="group" aria-label="Choose your mood">
+            <button class="mood-option" type="button" data-mood="Anxious" aria-pressed="false"><span aria-hidden="true">〰</span>Anxious</button>
+            <button class="mood-option" type="button" data-mood="Stressed" aria-pressed="false"><span aria-hidden="true">☁</span>Stressed</button>
+            <button class="mood-option" type="button" data-mood="Overwhelmed" aria-pressed="false"><span aria-hidden="true">◎</span>Overwhelmed</button>
+            <button class="mood-option" type="button" data-mood="Tired" aria-pressed="false"><span aria-hidden="true">☾</span>Tired</button>
+            <button class="mood-option" type="button" data-mood="Restless" aria-pressed="false"><span aria-hidden="true">✧</span>Restless</button>
+            <button class="mood-option" type="button" data-mood="Sad" aria-pressed="false"><span aria-hidden="true">♡</span>Sad</button>
+            <button class="mood-option" type="button" data-mood="Unmotivated" aria-pressed="false"><span aria-hidden="true">○</span>Unmotivated</button>
+          </div>
+          <p id="mood-error" class="form-message" role="status"></p>
+          <button id="continue-button" class="button button-primary continue-button" type="button">Continue <span aria-hidden="true">→</span></button>
+        </section>
+      </section>
+
+      <section id="dashboard-view" class="view hidden" aria-live="polite">
+        <div class="dashboard-welcome">
+          <div>
+            <p class="eyebrow">YOUR QUIET CORNER</p>
+            <h1 id="dashboard-title">A moment, just for you.</h1>
+            <p id="recommendation-message" class="section-copy"></p>
+          </div>
+          <button id="change-mood" class="button button-secondary" type="button">Check in again</button>
+        </div>
+
+        <section id="recommendation-section" class="recommendation-section" aria-labelledby="recommendation-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">A PLACE TO BEGIN</p><h2 id="recommendation-title">A few gentle suggestions</h2></div>
+            <span id="selected-mood-label" class="mood-badge"></span>
+          </div>
+          <div id="recommended-grid" class="activity-grid recommendation-grid"></div>
+        </section>
+
+        <section aria-labelledby="all-activities-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">TAKE YOUR PICK</p><h2 id="all-activities-title">Explore all activities</h2></div>
+            <span class="activity-count">5 gentle practices</span>
+          </div>
+          <div id="activity-grid" class="activity-grid"></div>
+        </section>
+
+        <section class="history-card" aria-labelledby="history-title">
+          <div class="history-heading">
+            <div><p class="eyebrow">YOUR PRIVATE PROGRESS</p><h2 id="history-title">Small moments add up</h2></div>
+            <button id="clear-data" class="text-button muted-button" type="button">Clear saved data</button>
+          </div>
+          <p id="activity-summary" class="section-copy"></p>
+          <div id="history-list" class="history-list"></div>
+          <details class="mood-history">
+            <summary>View recent check-ins</summary>
+            <ul id="mood-history-list"></ul>
+          </details>
+          <p class="privacy-note"><span aria-hidden="true">♧</span> Your check-ins and progress stay in this browser.</p>
+        </section>
+        <p class="gentle-reminder"><span aria-hidden="true">✿</span> Take what you need. Skip what you don’t.</p>
+      </section>
+
+      <section id="activity-view" class="view hidden" aria-live="polite">
+        <button id="back-dashboard" class="back-button" type="button"><span aria-hidden="true">←</span> Back to activities</button>
+
+        <section id="breathing-panel" class="activity-panel hidden" aria-labelledby="breathing-title">
+          <div class="panel-intro"><p class="eyebrow">01 · BREATHE</p><h1 id="breathing-title">Come back to your breath.</h1><p>Get comfortable. Follow the circle, or find a rhythm that feels right for you.</p></div>
+          <div class="practice-card breathing-card">
+            <div class="breathing-orbit" aria-hidden="true"><div id="breathing-circle" class="breathing-circle"><span id="breathing-phase">Ready</span></div></div>
+            <p id="breathing-hint" class="practice-hint">A gentle cycle: in for 4, hold for 4, out for 6.</p>
+            <p class="timer-label">TIME LEFT</p><p id="breathing-time" class="timer">01:00</p>
+            <div class="control-row"><button id="breathing-start" class="button button-primary" type="button">Start</button><button id="breathing-pause" class="button button-secondary" type="button" disabled>Pause</button><button id="breathing-reset" class="button button-quiet" type="button">Reset</button></div>
+          </div>
+          <p class="safety-note">If focusing on your breath feels uncomfortable, pause and return to your natural breathing.</p>
+        </section>
+
+        <section id="grounding-panel" class="activity-panel hidden" aria-labelledby="grounding-title">
+          <div class="panel-intro"><p class="eyebrow">02 · NOTICE</p><h1 id="grounding-title">Find your way back to now.</h1><p>Take your time with each sense. There’s no need to rush or get it perfect.</p></div>
+          <div class="practice-card grounding-card">
+            <div class="progress-top"><span id="grounding-step-label">STEP 1 OF 5</span><span id="grounding-progress-text">20%</span></div><div class="progress-track"><div id="grounding-progress" class="progress-fill"></div></div>
+            <div class="grounding-content"><span id="grounding-icon" class="grounding-icon" aria-hidden="true">◉</span><p id="grounding-sense" class="eyebrow">SIGHT</p><h2 id="grounding-heading">5 things you can see</h2><p id="grounding-copy">Look around slowly. Notice five things, big or small, and name them to yourself.</p><span id="grounding-count" class="step-count">5 things</span></div>
+            <div class="grounding-footer"><p id="grounding-finished" class="completion-message hidden">You made it through. Take a gentle breath and notice how you feel.</p><button id="grounding-next" class="button button-primary" type="button">Next step <span aria-hidden="true">→</span></button></div>
+          </div>
+        </section>
+
+        <section id="thoughts-panel" class="activity-panel hidden" aria-labelledby="thoughts-title">
+          <div class="panel-intro"><p class="eyebrow">03 · LET IT OUT</p><h1 id="thoughts-title">Put it down for a moment.</h1><p>This space is just for you. Write freely; it doesn’t need to make sense to anyone.</p></div>
+          <div class="practice-card journal-card">
+            <label for="thought-entry" class="journal-label">What’s taking up space in your mind?</label>
+            <textarea id="thought-entry" maxlength="10000" placeholder="Start anywhere. What are you thinking or feeling right now?" rows="9"></textarea>
+            <div class="journal-meta"><span id="journal-status" role="status">Only saved on this device.</span><span id="journal-count">0 / 10000</span></div>
+            <div class="control-row journal-controls"><button id="thought-save" class="button button-primary" type="button">Save entry</button><button id="thought-clear" class="button button-secondary" type="button">Clear text</button><button id="thought-delete" class="button button-quiet" type="button" disabled>Delete selected entry</button></div>
+            <div class="saved-entry-section"><h2>Previously saved</h2><p id="saved-entry-empty" class="section-copy">Your saved entries will appear here.</p><ul id="saved-entry-list" class="saved-entry-list"></ul></div>
+            <p class="privacy-note"><span aria-hidden="true">♧</span> Your writing stays in this browser. Nothing is sent anywhere.</p>
+          </div>
+        </section>
+
+        <section id="humming-panel" class="activity-panel hidden" aria-labelledby="humming-title">
+          <div class="panel-intro"><p class="eyebrow">04 · HUM</p><h1 id="humming-title">A small sound, a softer moment.</h1><p>Keep it easy and comfortable. A quiet hum is plenty.</p></div>
+          <div class="practice-card humming-card"><div id="hum-visual" class="hum-visual" aria-hidden="true"><span>♫</span><i></i><i></i><i></i></div><p id="humming-phase" class="humming-phase">Ready when you are</p><p id="humming-instruction" class="practice-hint">Breathe in gently, hum on your easy exhale, then rest.</p><p class="timer-label">TIME LEFT</p><p id="humming-time" class="timer">01:00</p><div class="control-row"><button id="humming-start" class="button button-primary" type="button">Start</button><button id="humming-pause" class="button button-secondary" type="button" disabled>Pause</button><button id="humming-reset" class="button button-quiet" type="button">Reset</button></div><p class="safety-note">There’s no need to make a particular sound. Stop if anything feels strained.</p></div>
+        </section>
+
+        <section id="bubble-panel" class="activity-panel hidden" aria-labelledby="bubble-title">
+          <div class="panel-intro"><p class="eyebrow">05 · PLAY</p><h1 id="bubble-title">A little space to let go.</h1><p>Tap the floating bubbles and let your attention rest here for a moment.</p></div>
+          <div class="practice-card bubble-card">
+            <div class="bubble-toolbar"><p>POPS <strong id="bubble-score">0</strong></p><p>TIME <strong id="bubble-time">00:30</strong></p></div>
+            <div id="bubble-field" class="bubble-field" aria-label="Bubble popping play area"><p id="bubble-message" class="bubble-message">Press start when you’re ready.</p></div>
+            <div class="control-row bubble-controls"><button id="bubble-start" class="button button-primary" type="button">Start</button><button id="bubble-sound" class="button button-secondary" type="button" aria-pressed="false">Sound off</button></div>
+            <p id="bubble-finish" class="practice-hint" role="status">A short, playful pause. No score to beat.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Made for a slower moment</span><span>Go gently, at your own pace.</span></footer>
+  </div>
+</body>
+</html>
